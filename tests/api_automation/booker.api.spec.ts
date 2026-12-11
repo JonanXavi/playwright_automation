@@ -36,10 +36,14 @@ test.describe('Booking API | Reservation management', { tag: '@api' }, () => {
         expect(booking).toHaveProperty('depositpaid', bookingData.depositPaid);
     });
 
-    test('[PATCH] Updates specific fields of an existing reservation', async ({ request }) => {
+    test('[PATCH] Updates specific fields of an existing reservation', async ({ request, createBooking }) => {
+        const { response, bookingId } = await createBooking(authToken);
+        expect(response.status(), 'Reservation setup should succeed').toBe(200);
+        expect(Number.isInteger(bookingId), 'Reservation setup should return a booking ID').toBe(true);
+
         const bookingData = generateBookingData();
 
-        const updateRequest = await request.patch(`/booking/2`, {
+        const updateRequest = await request.patch(`/booking/${bookingId}`, {
             headers: {
                 Cookie: `token=${authToken}`,
             },
