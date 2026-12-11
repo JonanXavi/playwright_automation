@@ -1,5 +1,5 @@
-![Node.js](https://img.shields.io/badge/Node.js-22.12.0-339933?logo=node.js&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-1.59.1-green?logo=playwright)
+![Node.js](https://img.shields.io/badge/Node.js-24.23.0-339933?logo=node.js&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-1.65.2-green?logo=playwright)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-blue?logo=githubactions)
 ![Docker](https://img.shields.io/badge/Docker-Enabled-blue?logo=docker)
 ![Allure](https://img.shields.io/badge/Allure-Reporting-orange)
@@ -66,7 +66,7 @@ The framework follows a modular and scalable architecture:
 
 ## 📋 Requirements
 
-- [Node.js](https://nodejs.org/) (version 22 or higher)
+- [Node.js](https://nodejs.org/) (24.x, or 26 and later)
 - [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
 - [allure-commandline](https://www.npmjs.com/package/allure-commandline)
 - [Java JDK 21+](https://adoptium.net/) (for Allure reports)
