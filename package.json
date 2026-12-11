@@ -17,7 +17,7 @@
         "docker:report": "docker compose run --rm report",
         "docker:server": "docker compose up -d serve",
         "docker:down": "docker compose down",
-        "docker:execution": "npm run docker:down && npm run docker:build && npm run docker:tests && npm run docker:report && npm run docker:server"
+        "docker:execution": "node scripts/run-docker.cjs --full"
     },
     "keywords": [
         "playwright",
