@@ -5,7 +5,7 @@ services:
         image: playwright-automation
         container_name: playwright-tests
         volumes:
-            - ./allure-results:/app/allure-results
+            - ${DOCKER_ALLURE_RESULTS_DIR:-./allure-results}:/app/allure-results
             - ./test-results:/app/test-results
         env_file:
             - .env.dev
@@ -16,7 +16,7 @@ services:
         image: playwright-automation
         container_name: playwright-api-tests
         volumes:
-            - ./allure-results:/app/allure-results
+            - ${DOCKER_ALLURE_RESULTS_DIR:-./allure-results}:/app/allure-results
             - ./test-results:/app/test-results
         env_file:
             - .env.api
@@ -28,7 +28,7 @@ services:
         container_name: allure-report-generator
         volumes:
             - ./allure-report:/app/allure-report
-            - ./allure-results:/app/allure-results
+            - ${DOCKER_ALLURE_RESULTS_DIR:-./allure-results}:/app/allure-results
         command: sh -c "rm -rf /app/allure-report/* && npm run test:report"
 
     # Allure Server
