@@ -22,16 +22,16 @@ jobs:
               run: |
                   {
                     echo "URL=${{ secrets.BASE_URL_DEV }}"
-                    echo "USER=${{ secrets.USER_DEV }}"
-                    echo "PASSWORD=${{ secrets.PASSWORD_DEV }}"
+                    echo "UI_USER=${{ secrets.USER_DEV }}"
+                    echo "UI_PASSWORD=${{ secrets.PASSWORD_DEV }}"
                   } > .env.dev
 
             - name: Create .env.api
               run: |
                   {
                       echo "URL=${{ secrets.API_URL }}"
-                      echo "USER=${{ secrets.USER_API }}"
-                      echo "PASSWORD=${{ secrets.PASSWORD_API }}"
+                      echo "API_USER=${{ secrets.USER_API }}"
+                      echo "API_PASSWORD=${{ secrets.PASSWORD_API }}"
                   } > .env.api
 
             - name: Build Test Environment
