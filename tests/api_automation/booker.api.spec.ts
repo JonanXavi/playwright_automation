@@ -1,5 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
 import * as allure from 'allure-js-commons';
+import { test } from '../../fixtures/booking';
 import { getAuthToken } from '../../utils/helpers';
 import { generateBookingData } from '../../utils/testdata';
 
@@ -24,30 +25,15 @@ test.describe('Booking API | Reservation management', { tag: '@api' }, () => {
         expect(responseBody[0]).toHaveProperty('bookingid');
     });
 
-    test('[POST] Creates a new reservation successfully', async ({ request }) => {
-        const bookingData = generateBookingData();
-
-        const response = await request.post(`/booking`, {
-            data: {
-                firstname: bookingData.firstName,
-                lastname: bookingData.lastName,
-                totalprice: bookingData.totalPrice,
-                depositpaid: bookingData.depositPaid,
-                bookingdates: {
-                    checkin: bookingData.bookingDates.checkin,
-                    checkout: bookingData.bookingDates.checkout,
-                },
-                additionalneeds: bookingData.additionalNeeds,
-            },
-        });
+    test('[POST] Creates a new reservation successfully', async ({ createBooking }) => {
+        const { response, bookingData, bookingId, booking } = await createBooking(authToken);
         expect(response.ok()).toBeTruthy();
         expect(response.status()).toBe(200);
-
-        const responseBody = await response.json();
-        expect(responseBody.booking).toHaveProperty('firstname', bookingData.firstName);
-        expect(responseBody.booking).toHaveProperty('lastname', bookingData.lastName);
-        expect(responseBody.booking).toHaveProperty('totalprice', bookingData.totalPrice);
-        expect(responseBody.booking).toHaveProperty('depositpaid', bookingData.depositPaid);
+        expect(Number.isInteger(bookingId)).toBe(true);
+        expect(booking).toHaveProperty('firstname', bookingData.firstName);
+        expect(booking).toHaveProperty('lastname', bookingData.lastName);
+        expect(booking).toHaveProperty('totalprice', bookingData.totalPrice);
+        expect(booking).toHaveProperty('depositpaid', bookingData.depositPaid);
     });
 
     test('[PATCH] Updates specific fields of an existing reservation', async ({ request }) => {
