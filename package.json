@@ -1,6 +1,6 @@
 {
     "name": "playwright_automation",
-    "version": "2.1.3",
+    "version": "2.1.4",
     "description": "Web automation project with playwright",
     "main": "index.ts",
     "scripts": {
@@ -10,14 +10,14 @@
         "test:ui-headed": "node scripts/run-suite.cjs dev test --project=ui_test --headed --grep \"@ui\"",
         "test:ui": "node scripts/run-suite.cjs dev test --project=ui_test --grep \"@ui\"",
         "test:api": "node scripts/run-suite.cjs api test --project=api_test --grep \"@api\"",
-        "test:report": "npx allure generate ./allure-results",
-        "report:open": "npx allure open ./allure-report",
+        "test:report": "allure generate ./allure-results",
+        "report:open": "allure open ./allure-report",
         "docker:build": "docker build -t playwright-automation .",
         "docker:tests": "docker compose run --rm tests-ui && docker compose run --rm tests-api",
         "docker:report": "docker compose run --rm report",
-        "docker:serve": "docker compose up -d serve",
+        "docker:server": "docker compose up -d serve",
         "docker:down": "docker compose down",
-        "docker:execution": "npm run docker:down && npm run docker:tests && npm run docker:report && npm run docker:serve"
+        "docker:execution": "npm run docker:down && npm run docker:build && npm run docker:tests && npm run docker:report && npm run docker:server"
     },
     "keywords": [
         "playwright",
@@ -33,8 +33,8 @@
         "@types/node": "^22.12.0",
         "@typescript-eslint/eslint-plugin": "^8.59.1",
         "@typescript-eslint/parser": "^8.59.1",
-        "allure": "^3.6.0",
-        "allure-commandline": "^2.38.1",
+        "allure": "3.6.0",
+        "allure-js-commons": "3.7.1",
         "allure-playwright": "^3.7.1",
         "dotenv": "^16.4.7",
         "eslint": "^10.2.1",

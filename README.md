@@ -68,8 +68,6 @@ The framework follows a modular and scalable architecture:
 
 - [Node.js](https://nodejs.org/) (24.x, or 26 and later)
 - [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-- [allure-commandline](https://www.npmjs.com/package/allure-commandline)
-- [Java JDK 21+](https://adoptium.net/) (for Allure reports)
 - [Docker](https://www.docker.com/products/docker-desktop/) (recommended)
 
 ---
@@ -194,10 +192,10 @@ npm run test:api
 
 Docker Compose uses `.env.dev` for `tests-ui` and `.env.api` for `tests-api`. CI runs the same Compose services.
 
-### Build Docker Image
+### Build the Docker image and verify the versions
 
 ```bash
-docker build -t playwright-automation .
+npm run docker:build
 ```
 
 ### Run UI tests
@@ -215,13 +213,19 @@ docker compose run --rm tests-api
 ### Generate Allure report
 
 ```bash
-docker compose run --rm report
+npm run docker:report
 ```
 
 ### Allure server
 
 ```bash
-docker compose up serve
+npm run docker:server
+```
+
+### Stop Allure server
+
+```bash
+npm run docker:down
 ```
 
 ### One Command Execution
@@ -229,9 +233,6 @@ docker compose up serve
 ```bash
 npm run docker:execution
 ```
-
-> [!NOTE]
-> Report open at the URL: http://localhost:5051/
 
 ---
 
