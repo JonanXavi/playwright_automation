@@ -1,5 +1,5 @@
 # Use Playwright base image
-FROM mcr.microsoft.com/playwright:v1.59.1-noble
+FROM mcr.microsoft.com/playwright:v1.65.2-noble
 
 # Install Java 21
 RUN apt-get update && \
