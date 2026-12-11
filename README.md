@@ -105,22 +105,22 @@ npm install
 
 ## 🌎 Environment Configuration
 
-Create the corresponding `.env` file in the root directory.
+Create `.env.dev` for UI tests and `.env.api` for API tests in the repository root. Use the matching keys from [`.env.example`](.env.example).
 
 Example of `.env.api`:
 
 ```ini
 URL=https://restful-booker.herokuapp.com
-USER=admin
-PASSWORD=password123
+API_USER=admin
+API_PASSWORD=password123
 ```
 
 Example of `.env.dev`:
 
 ```ini
 URL=https://www.saucedemo.com/
-USER=standard_user
-PASSWORD=secret_sauce
+UI_USER=standard_user
+UI_PASSWORD=secret_sauce
 ```
 
 ---
@@ -158,10 +158,16 @@ PASSWORD=secret_sauce
 > ENVIRONMENT=dev
 > ```
 >
-> **Example of execution with the environment set:**
+> **Example of execution on Windows:**
 >
 > ```bash
 > $env:ENVIRONMENT = "dev"; npx playwright test
+> ```
+>
+> **Example of execution on macOS/Linux:**
+>
+> ```bash
+> ENVIRONMENT=dev npx playwright test
 > ```
 
 ### Run UI Tests - Headed
@@ -186,7 +192,7 @@ npm run test:api
 
 ## 🐳 Docker Execution
 
-Run tests in a fully isolated environment:
+Docker Compose uses `.env.dev` for `tests-ui` and `.env.api` for `tests-api`. CI runs the same Compose services.
 
 ### Build Docker Image
 
