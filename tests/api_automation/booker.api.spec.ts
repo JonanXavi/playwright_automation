@@ -61,12 +61,17 @@ test.describe('Booking API | Reservation management', { tag: '@api' }, () => {
         expect(responseBody.additionalneeds).toBe(bookingData.additionalNeeds);
     });
 
-    test('[DELETE] Deletes an existing reservation', async ({ request }) => {
-        const deleteRequest = await request.delete(`/booking/1`, {
+    test('[DELETE] Deletes an existing reservation', async ({ request, createBooking }) => {
+        const { response, bookingId, recordDeletion } = await createBooking(authToken);
+        expect(response.status(), 'Reservation setup should succeed').toBe(200);
+        expect(Number.isInteger(bookingId), 'Reservation setup should return a booking ID').toBe(true);
+
+        const deleteRequest = await request.delete(`/booking/${bookingId}`, {
             headers: {
                 Cookie: `token=${authToken}`,
             },
         });
+        recordDeletion(deleteRequest);
         expect(deleteRequest.status()).toBe(201);
         expect(deleteRequest.statusText()).toBe('Created');
     });

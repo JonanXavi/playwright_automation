@@ -6,11 +6,12 @@ type CreatedBooking = {
     bookingData: ReturnType<typeof generateBookingData>;
     bookingId: number | undefined;
     booking: unknown;
+    recordDeletion: (deleteResponse: APIResponse) => void;
 };
 
 export const test = base.extend<{ createBooking: (authToken: string) => Promise<CreatedBooking> }>({
     createBooking: async ({ request }, use) => {
-        const reservations: { id: number; authToken: string }[] = [];
+        const reservations = new Map<number, string>();
 
         await use(async (authToken) => {
             const bookingData = generateBookingData();
@@ -27,13 +28,23 @@ export const test = base.extend<{ createBooking: (authToken: string) => Promise<
             const body: { bookingid?: number; booking?: unknown } | null = await response.json();
             const bookingId = body?.bookingid;
             if (typeof bookingId === 'number' && Number.isInteger(bookingId)) {
-                reservations.push({ id: bookingId, authToken });
+                reservations.set(bookingId, authToken);
             }
 
-            return { response, bookingData, bookingId, booking: body?.booking };
+            return {
+                response,
+                bookingData,
+                bookingId,
+                booking: body?.booking,
+                recordDeletion: (deleteResponse) => {
+                    if (bookingId !== undefined && deleteResponse.ok()) {
+                        reservations.delete(bookingId);
+                    }
+                },
+            };
         });
 
-        for (const { id, authToken } of reservations) {
+        for (const [id, authToken] of reservations) {
             const response = await request.delete(`/booking/${id}`, {
                 headers: { Cookie: `token=${authToken}` },
             });
