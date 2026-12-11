@@ -1,5 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
 import * as allure from 'allure-js-commons';
+import { test } from '../../fixtures/booking';
 import { getAuthToken } from '../../utils/helpers';
 import { generateBookingData } from '../../utils/testdata';
 
@@ -24,36 +25,25 @@ test.describe('Booking API | Reservation management', { tag: '@api' }, () => {
         expect(responseBody[0]).toHaveProperty('bookingid');
     });
 
-    test('[POST] Creates a new reservation successfully', async ({ request }) => {
-        const bookingData = generateBookingData();
-
-        const response = await request.post(`/booking`, {
-            data: {
-                firstname: bookingData.firstName,
-                lastname: bookingData.lastName,
-                totalprice: bookingData.totalPrice,
-                depositpaid: bookingData.depositPaid,
-                bookingdates: {
-                    checkin: bookingData.bookingDates.checkin,
-                    checkout: bookingData.bookingDates.checkout,
-                },
-                additionalneeds: bookingData.additionalNeeds,
-            },
-        });
+    test('[POST] Creates a new reservation successfully', async ({ createBooking }) => {
+        const { response, bookingData, bookingId, booking } = await createBooking(authToken);
         expect(response.ok()).toBeTruthy();
         expect(response.status()).toBe(200);
-
-        const responseBody = await response.json();
-        expect(responseBody.booking).toHaveProperty('firstname', bookingData.firstName);
-        expect(responseBody.booking).toHaveProperty('lastname', bookingData.lastName);
-        expect(responseBody.booking).toHaveProperty('totalprice', bookingData.totalPrice);
-        expect(responseBody.booking).toHaveProperty('depositpaid', bookingData.depositPaid);
+        expect(Number.isInteger(bookingId)).toBe(true);
+        expect(booking).toHaveProperty('firstname', bookingData.firstName);
+        expect(booking).toHaveProperty('lastname', bookingData.lastName);
+        expect(booking).toHaveProperty('totalprice', bookingData.totalPrice);
+        expect(booking).toHaveProperty('depositpaid', bookingData.depositPaid);
     });
 
-    test('[PATCH] Updates specific fields of an existing reservation', async ({ request }) => {
+    test('[PATCH] Updates specific fields of an existing reservation', async ({ request, createBooking }) => {
+        const { response, bookingId } = await createBooking(authToken);
+        expect(response.status(), 'Reservation setup should succeed').toBe(200);
+        expect(Number.isInteger(bookingId), 'Reservation setup should return a booking ID').toBe(true);
+
         const bookingData = generateBookingData();
 
-        const updateRequest = await request.patch(`/booking/2`, {
+        const updateRequest = await request.patch(`/booking/${bookingId}`, {
             headers: {
                 Cookie: `token=${authToken}`,
             },
@@ -71,12 +61,17 @@ test.describe('Booking API | Reservation management', { tag: '@api' }, () => {
         expect(responseBody.additionalneeds).toBe(bookingData.additionalNeeds);
     });
 
-    test('[DELETE] Deletes an existing reservation', async ({ request }) => {
-        const deleteRequest = await request.delete(`/booking/1`, {
+    test('[DELETE] Deletes an existing reservation', async ({ request, createBooking }) => {
+        const { response, bookingId, recordDeletion } = await createBooking(authToken);
+        expect(response.status(), 'Reservation setup should succeed').toBe(200);
+        expect(Number.isInteger(bookingId), 'Reservation setup should return a booking ID').toBe(true);
+
+        const deleteRequest = await request.delete(`/booking/${bookingId}`, {
             headers: {
                 Cookie: `token=${authToken}`,
             },
         });
+        recordDeletion(deleteRequest);
         expect(deleteRequest.status()).toBe(201);
         expect(deleteRequest.statusText()).toBe('Created');
     });
