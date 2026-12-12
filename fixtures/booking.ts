@@ -1,4 +1,5 @@
 import { test as base, type APIResponse } from '@playwright/test';
+import { getAuthToken } from '../utils/helpers';
 import { generateBookingData } from '../utils/testdata';
 
 type CreatedBooking = {
@@ -9,9 +10,9 @@ type CreatedBooking = {
     recordDeletion: (deleteResponse: APIResponse) => void;
 };
 
-export const test = base.extend<{ createBooking: (authToken: string) => Promise<CreatedBooking> }>({
+export const test = base.extend<{ createBooking: (authToken?: string) => Promise<CreatedBooking> }>({
     createBooking: async ({ request }, use) => {
-        const reservations = new Map<number, string>();
+        const reservations = new Map<number, string | undefined>();
 
         await use(async (authToken) => {
             const bookingData = generateBookingData();
@@ -45,12 +46,20 @@ export const test = base.extend<{ createBooking: (authToken: string) => Promise<
         });
 
         for (const [id, authToken] of reservations) {
-            const response = await request.delete(`/booking/${id}`, {
-                headers: { Cookie: `token=${authToken}` },
+            await base.step(`Clean up booking ${id}`, async () => {
+                const token =
+                    authToken ??
+                    (await getAuthToken(request).catch((error: unknown) => {
+                        const reason = error instanceof Error ? error.message : 'API authentication failed';
+                        throw new Error(`Could not clean up booking ${id}: ${reason}`);
+                    }));
+                const response = await request.delete(`/booking/${id}`, { headers: { Cookie: `token=${token}` } }).catch(() => {
+                    throw new Error(`Could not clean up booking ${id}: DELETE request could not be completed`);
+                });
+                if (!response.ok()) {
+                    throw new Error(`Could not clean up booking ${id}: HTTP ${response.status()}`);
+                }
             });
-            if (!response.ok()) {
-                throw new Error(`Could not clean up booking ${id}: HTTP ${response.status()}`);
-            }
         }
     },
 });
