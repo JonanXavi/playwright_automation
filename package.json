@@ -1,6 +1,6 @@
 {
     "name": "playwright_automation",
-    "version": "2.1.4",
+    "version": "2.1.5",
     "description": "Web automation project with playwright",
     "main": "index.ts",
     "scripts": {
@@ -12,12 +12,12 @@
         "test:api": "node scripts/run-suite.cjs api test --project=api_test --grep \"@api\"",
         "test:report": "allure generate ./allure-results",
         "report:open": "allure open ./allure-report",
-        "docker:build": "docker build -t playwright-automation .",
-        "docker:tests": "docker compose run --rm tests-ui && docker compose run --rm tests-api",
+        "docker:build": "docker compose build",
+        "docker:tests": "node scripts/run-docker.cjs",
         "docker:report": "docker compose run --rm report",
         "docker:server": "docker compose up -d serve",
         "docker:down": "docker compose down",
-        "docker:execution": "npm run docker:down && npm run docker:build && npm run docker:tests && npm run docker:report && npm run docker:server"
+        "docker:execution": "node scripts/run-docker.cjs --full"
     },
     "keywords": [
         "playwright",
