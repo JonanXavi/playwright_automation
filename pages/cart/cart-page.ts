@@ -14,7 +14,9 @@ export class CartPage {
     }
 
     async deleteProductOnCart(product: string) {
-        await this.cartItem.filter({ hasText: product }).getByRole('button', { name: 'Remove' }).click();
+        const productName = this.page.getByTestId('inventory-item-name').and(this.page.getByText(product, { exact: true }));
+        const productRow = this.cartItem.filter({ has: productName });
+        await productRow.getByRole('button', { name: 'Remove', exact: true }).click();
     }
 
     async clickCheckoutButton() {
