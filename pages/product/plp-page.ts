@@ -31,10 +31,6 @@ export class ProductListPage {
         await this.shoppingCartButton.click();
     }
 
-    async getProductsTitle() {
-        return await this.productsHeader.textContent();
-    }
-
     async clickOnProduct(product: string) {
         await this.productName.filter({ hasText: product }).click();
     }

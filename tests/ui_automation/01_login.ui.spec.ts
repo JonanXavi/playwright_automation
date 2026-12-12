@@ -19,8 +19,7 @@ test.describe('Login | User authentication flow', { tag: '@ui' }, () => {
         });
 
         await test.step('Validate that the required username error message is shown', async () => {
-            const userErrorMessage = await authPage.getErrorMessage();
-            expect(userErrorMessage).toContain('Username is required');
+            await expect(authPage.errorMessage).toContainText('Username is required');
         });
     });
 
@@ -37,8 +36,7 @@ test.describe('Login | User authentication flow', { tag: '@ui' }, () => {
         });
 
         await test.step('Validate that the required password error message is shown', async () => {
-            const passwordErrorMessage = await authPage.getErrorMessage();
-            expect(passwordErrorMessage).toContain('Password is required');
+            await expect(authPage.errorMessage).toContainText('Password is required');
         });
     });
 
@@ -58,8 +56,7 @@ test.describe('Login | User authentication flow', { tag: '@ui' }, () => {
         });
 
         await test.step('Validate that an authentication error message is displayed', async () => {
-            const userErrorMessage = await authPage.getErrorMessage();
-            expect(userErrorMessage).toContain('Username and password do not match any user in this service');
+            await expect(authPage.errorMessage).toContainText('Username and password do not match any user in this service');
         });
     });
 
@@ -79,8 +76,7 @@ test.describe('Login | User authentication flow', { tag: '@ui' }, () => {
         });
 
         await test.step('Validate that the locked account error message is displayed', async () => {
-            const userErrorMessage = await authPage.getErrorMessage();
-            expect(userErrorMessage).toContain('Sorry, this user has been locked out');
+            await expect(authPage.errorMessage).toContainText('Sorry, this user has been locked out');
         });
     });
 
@@ -98,8 +94,7 @@ test.describe('Login | User authentication flow', { tag: '@ui' }, () => {
         });
 
         await test.step('Validate that the user is redirected to the products page', async () => {
-            const productsTitle = await productListPage.getProductsTitle();
-            expect(productsTitle).toContain('Products');
+            await expect(productListPage.productsHeader).toContainText('Products');
         });
     });
 
@@ -120,8 +115,7 @@ test.describe('Login | User authentication flow', { tag: '@ui' }, () => {
         });
 
         await test.step('Validate that the login page is displayed', async () => {
-            const logoVisibility = await authPage.isLogoVisible();
-            expect(logoVisibility).toBe(true);
+            await expect(authPage.logo).toBeVisible();
         });
     });
 });
