@@ -85,7 +85,7 @@ jobs:
                   retention-days: 30
 
             - name: Publish Report to GitHub Pages
-              if: always()
+              if: ${{ !cancelled() && steps.report.outcome == 'success' }}
               uses: crazy-max/ghaction-github-pages@v5
               with:
                   target_branch: gh-pages
