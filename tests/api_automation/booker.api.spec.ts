@@ -7,8 +7,8 @@ import { generateBookingData } from '../../utils/testdata';
 test.describe('Booking API | Reservation management', { tag: '@api' }, () => {
     let authToken: string;
 
-    test.beforeAll(async () => {
-        authToken = await getAuthToken();
+    test.beforeAll(async ({ request }) => {
+        authToken = await getAuthToken(request);
     });
 
     test.beforeEach(async () => {
