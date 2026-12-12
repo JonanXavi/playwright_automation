@@ -52,8 +52,7 @@ test.describe('Cart | Shopping cart functionality', { tag: '@ui' }, () => {
         });
 
         await test.step('Validate that all selected products are listed in the cart', async () => {
-            const actualProductNames = await cartPage.getProductNames();
-            expect(actualProductNames).toEqual(productNames);
+            await expect(cartPage.productNames).toHaveText(productNames);
         });
     });
 
