@@ -40,12 +40,4 @@ export class CheckoutPage {
     async clickFinishButton() {
         await this.finishButton.click();
     }
-
-    async getOrderHeaderText() {
-        return await this.orderHeaderText.textContent();
-    }
-
-    async getOrderMessageText() {
-        return await this.orderMessageText.textContent();
-    }
 }

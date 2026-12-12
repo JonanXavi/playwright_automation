@@ -50,13 +50,10 @@ test.describe('Checkout | Purchase flow', { tag: '@ui' }, () => {
         });
 
         await test.step('Validate that the order confirmation is displayed', async () => {
-            const actualHeaderText = await checkoutPage.getOrderHeaderText();
-            const actualMessageText = await checkoutPage.getOrderMessageText();
-
-            expect.soft(actualHeaderText).toContain('Thank you for your order!');
-            expect
-                .soft(actualMessageText)
-                .toContain('Your order has been dispatched, and will arrive just as fast as the pony can get there!');
+            await expect.soft(checkoutPage.orderHeaderText).toContainText('Thank you for your order!');
+            await expect
+                .soft(checkoutPage.orderMessageText)
+                .toContainText('Your order has been dispatched, and will arrive just as fast as the pony can get there!');
         });
     });
 });
