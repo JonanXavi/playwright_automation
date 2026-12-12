@@ -20,20 +20,17 @@ test.describe('Products | Product listing and detail pages', { tag: '@ui' }, () 
         const productsNames = products.map((product) => product.name);
         const productsDetails = products.map((product) => product.description);
         const productsPrices = products.map((product) => product.price);
-        const actualProductsNames = await productListPage.getProductsNames();
-        const actualProductsDetails = await productListPage.getProductsDetails();
-        const actualProductsPrices = await productListPage.getProductsPrices();
 
         await test.step('Validate that all product names are displayed correctly', async () => {
-            expect(actualProductsNames).toEqual(productsNames);
+            await expect(productListPage.productName).toHaveText(productsNames);
         });
 
         await test.step('Validate that all product descriptions are displayed correctly', async () => {
-            expect(actualProductsDetails).toEqual(productsDetails);
+            await expect(productListPage.productDetail).toHaveText(productsDetails);
         });
 
         await test.step('Validate that all product prices are displayed correctly', async () => {
-            expect(actualProductsPrices).toEqual(productsPrices);
+            await expect(productListPage.productPrice).toHaveText(productsPrices);
         });
     });
 
@@ -52,13 +49,9 @@ test.describe('Products | Product listing and detail pages', { tag: '@ui' }, () 
             });
 
             await test.step('Validate that the product name, description, and price are correct', async () => {
-                const actualProductName = await productDetailPage.getProductName();
-                const actualProductDetail = await productDetailPage.getProductDetail();
-                const actualProductPrice = await productDetailPage.getProductPrice();
-
-                expect(actualProductName).toEqual(productsData[i].name);
-                expect(actualProductDetail).toEqual(productsData[i].description);
-                expect(actualProductPrice).toEqual(productsData[i].price);
+                await expect(productDetailPage.productName).toHaveText([productsData[i].name]);
+                await expect(productDetailPage.productDetail).toHaveText([productsData[i].description]);
+                await expect(productDetailPage.productPrice).toHaveText([productsData[i].price]);
             });
 
             await test.step('Navigate back to the Product Listing Page', async () => {

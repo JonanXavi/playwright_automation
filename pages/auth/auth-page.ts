@@ -17,10 +17,6 @@ export class AuthPage {
         this.loginButton = page.getByRole('button', { name: 'Login' });
     }
 
-    async isLogoVisible() {
-        return await this.logo.isVisible();
-    }
-
     async typeUsername(username: string) {
         await this.usernameInput.fill(username);
     }
@@ -31,10 +27,6 @@ export class AuthPage {
 
     async clickLoginButton() {
         await this.loginButton.click();
-    }
-
-    async getErrorMessage() {
-        return await this.errorMessage.textContent();
     }
 
     async login(username: string, password: string) {

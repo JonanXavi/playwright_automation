@@ -17,18 +17,6 @@ export class ProductDetailPage {
         this.backToProductsButton = page.getByRole('button', { name: 'Back to products' });
     }
 
-    async getProductName() {
-        return await this.productName.textContent();
-    }
-
-    async getProductDetail() {
-        return await this.productDetail.textContent();
-    }
-
-    async getProductPrice() {
-        return await this.productPrice.textContent();
-    }
-
     async clickAddToCartButton() {
         await this.addToCardButton.click();
     }

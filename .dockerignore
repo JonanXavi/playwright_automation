@@ -9,6 +9,7 @@ allure-results/
 
 # Playwright artifacts
 test-results/
+.auth/
 
 # env files
 .env.*

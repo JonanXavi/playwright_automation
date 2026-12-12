@@ -6,10 +6,11 @@ export class ProductListPage {
     readonly shoppingCartButton: Locator;
     readonly shoppingCartBadge: Locator;
     readonly productsHeader: Locator;
-    readonly productDescription: Locator;
+    readonly productItems: Locator;
     readonly productName: Locator;
     readonly productDetail: Locator;
     readonly productPrice: Locator;
+    readonly backToProductsButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -17,10 +18,11 @@ export class ProductListPage {
         this.shoppingCartButton = page.getByTestId('shopping-cart-link');
         this.shoppingCartBadge = page.getByTestId('shopping-cart-badge');
         this.productsHeader = page.getByTestId('title');
-        this.productDescription = page.getByTestId('inventory-item-description');
+        this.productItems = page.getByTestId('inventory-item');
         this.productName = page.getByTestId('inventory-item-name');
         this.productDetail = page.getByTestId('inventory-item-desc');
         this.productPrice = page.getByTestId('inventory-item-price');
+        this.backToProductsButton = page.getByRole('button', { name: 'Back to products' });
     }
 
     async clickOnTheMenuButton() {
@@ -31,27 +33,17 @@ export class ProductListPage {
         await this.shoppingCartButton.click();
     }
 
-    async getProductsTitle() {
-        return await this.productsHeader.textContent();
-    }
-
     async clickOnProduct(product: string) {
-        await this.productName.filter({ hasText: product }).click();
+        await this.page
+            .getByRole('button', { name: `View details for ${product}`, exact: true })
+            .filter({ has: this.productName })
+            .click();
+        await this.backToProductsButton.waitFor({ state: 'visible' });
     }
 
     async addProductToCartFromPLP(product: string) {
-        await this.productDescription.filter({ hasText: product }).getByRole('button', { name: 'Add to cart' }).click();
-    }
-
-    async getProductsNames() {
-        return await this.productName.allTextContents();
-    }
-
-    async getProductsDetails() {
-        return await this.productDetail.allTextContents();
-    }
-
-    async getProductsPrices() {
-        return await this.productPrice.allTextContents();
+        const productName = this.productName.and(this.page.getByText(product, { exact: true }));
+        const productRow = this.productItems.filter({ has: productName });
+        await productRow.getByRole('button', { name: 'Add to cart', exact: true }).click();
     }
 }
