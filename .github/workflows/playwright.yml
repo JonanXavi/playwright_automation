@@ -35,27 +35,57 @@ jobs:
                   } > .env.api
 
             - name: Build Test Environment
+              id: build
               run: docker compose build --pull
 
             - name: Execute Playwright UI Tests
-              run: docker compose run --rm tests-ui
+              id: ui
+              run: docker compose run --rm tests-ui npm run test:ui -- --output=test-results/ui
 
             - name: Execute Playwright API Tests
-              run: docker compose run --rm tests-api
+              id: api
+              if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+              run: docker compose run --rm tests-api npm run test:api -- --output=test-results/api
 
             - name: Generate Allure Test Report
-              run: docker compose run --rm report
+              id: report
+              if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+              shell: bash
+              run: |
+                  if [ ! -d allure-results ] || [ -z "$(find allure-results -maxdepth 1 -type f -name '*-result.json' -print -quit)" ]; then
+                      echo "::error::No Allure test results were produced"
+                      exit 1
+                  fi
+
+                  docker compose run --rm report
+                  if [ ! -s allure-report/index.html ]; then
+                      echo "::error::Allure did not generate allure-report/index.html"
+                      exit 1
+                  fi
+
+            - name: Upload Playwright Evidence
+              if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-evidence
+                  path: |
+                      allure-results/
+                      test-results/ui/
+                      test-results/api/
+                  if-no-files-found: ignore
+                  retention-days: 30
 
             - name: Upload Allure Report
-              if: always()
+              if: ${{ !cancelled() && steps.report.outcome == 'success' }}
               uses: actions/upload-artifact@v4
               with:
                   name: allure-report
                   path: allure-report/
+                  if-no-files-found: error
                   retention-days: 30
 
             - name: Publish Report to GitHub Pages
-              if: always()
+              if: ${{ !cancelled() && steps.report.outcome == 'success' }}
               uses: crazy-max/ghaction-github-pages@v5
               with:
                   target_branch: gh-pages
