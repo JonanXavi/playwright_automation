@@ -6,7 +6,7 @@ export class ProductListPage {
     readonly shoppingCartButton: Locator;
     readonly shoppingCartBadge: Locator;
     readonly productsHeader: Locator;
-    readonly productDescription: Locator;
+    readonly productItems: Locator;
     readonly productName: Locator;
     readonly productDetail: Locator;
     readonly productPrice: Locator;
@@ -18,7 +18,7 @@ export class ProductListPage {
         this.shoppingCartButton = page.getByTestId('shopping-cart-link');
         this.shoppingCartBadge = page.getByTestId('shopping-cart-badge');
         this.productsHeader = page.getByTestId('title');
-        this.productDescription = page.getByTestId('inventory-item-description');
+        this.productItems = page.getByTestId('inventory-item');
         this.productName = page.getByTestId('inventory-item-name');
         this.productDetail = page.getByTestId('inventory-item-desc');
         this.productPrice = page.getByTestId('inventory-item-price');
@@ -42,6 +42,8 @@ export class ProductListPage {
     }
 
     async addProductToCartFromPLP(product: string) {
-        await this.productDescription.filter({ hasText: product }).getByRole('button', { name: 'Add to cart' }).click();
+        const productName = this.productName.and(this.page.getByText(product, { exact: true }));
+        const productRow = this.productItems.filter({ has: productName });
+        await productRow.getByRole('button', { name: 'Add to cart', exact: true }).click();
     }
 }
