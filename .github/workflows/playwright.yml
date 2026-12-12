@@ -35,13 +35,17 @@ jobs:
                   } > .env.api
 
             - name: Build Test Environment
+              id: build
               run: docker compose build --pull
 
             - name: Execute Playwright UI Tests
-              run: docker compose run --rm tests-ui
+              id: ui
+              run: docker compose run --rm tests-ui npm run test:ui -- --output=test-results/ui
 
             - name: Execute Playwright API Tests
-              run: docker compose run --rm tests-api
+              id: api
+              if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+              run: docker compose run --rm tests-api npm run test:api -- --output=test-results/api
 
             - name: Generate Allure Test Report
               run: docker compose run --rm report
