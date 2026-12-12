@@ -38,16 +38,4 @@ export class ProductListPage {
     async addProductToCartFromPLP(product: string) {
         await this.productDescription.filter({ hasText: product }).getByRole('button', { name: 'Add to cart' }).click();
     }
-
-    async getProductsNames() {
-        return await this.productName.allTextContents();
-    }
-
-    async getProductsDetails() {
-        return await this.productDetail.allTextContents();
-    }
-
-    async getProductsPrices() {
-        return await this.productPrice.allTextContents();
-    }
 }
