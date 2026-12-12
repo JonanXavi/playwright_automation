@@ -50,6 +50,18 @@ jobs:
             - name: Generate Allure Test Report
               run: docker compose run --rm report
 
+            - name: Upload Playwright Evidence
+              if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-evidence
+                  path: |
+                      allure-results/
+                      test-results/ui/
+                      test-results/api/
+                  if-no-files-found: ignore
+                  retention-days: 30
+
             - name: Upload Allure Report
               if: always()
               uses: actions/upload-artifact@v4
