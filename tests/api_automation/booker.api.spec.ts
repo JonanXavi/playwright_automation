@@ -26,14 +26,16 @@ test.describe('Booking API | Reservation management', { tag: '@api' }, () => {
     });
 
     test('[POST] Creates a new reservation successfully', async ({ createBooking }) => {
-        const { response, bookingData, bookingId, booking } = await createBooking(authToken);
-        expect(response.ok()).toBeTruthy();
-        expect(response.status()).toBe(200);
-        expect(Number.isInteger(bookingId)).toBe(true);
-        expect(booking).toHaveProperty('firstname', bookingData.firstName);
-        expect(booking).toHaveProperty('lastname', bookingData.lastName);
-        expect(booking).toHaveProperty('totalprice', bookingData.totalPrice);
-        expect(booking).toHaveProperty('depositpaid', bookingData.depositPaid);
+        await test.step('Create and verify the booking', async () => {
+            const { response, bookingData, bookingId, booking } = await createBooking();
+            expect(response.ok()).toBeTruthy();
+            expect(response.status()).toBe(200);
+            expect(Number.isInteger(bookingId)).toBe(true);
+            expect(booking).toHaveProperty('firstname', bookingData.firstName);
+            expect(booking).toHaveProperty('lastname', bookingData.lastName);
+            expect(booking).toHaveProperty('totalprice', bookingData.totalPrice);
+            expect(booking).toHaveProperty('depositpaid', bookingData.depositPaid);
+        });
     });
 
     test('[PATCH] Updates specific fields of an existing reservation', async ({ request, createBooking }) => {
