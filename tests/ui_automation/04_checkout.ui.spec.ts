@@ -15,7 +15,7 @@ test.describe('Checkout | Purchase flow', { tag: '@ui' }, () => {
     test('Allows users to successfully complete a purchase', async ({ productListPage, cartPage, checkoutPage }) => {
         await allure.severity('blocker');
         await allure.description(
-            'Verifies that a user can successfully complete the full purchase flow, including cart review, checkout form submission, and order confirmation.'
+            'Opens the shopping cart, submits the checkout form, and completes the purchase from the checkout overview. Verifies the thank-you heading and dispatch message on the confirmation page.'
         );
 
         const productNames = products.map((product) => product.name);
