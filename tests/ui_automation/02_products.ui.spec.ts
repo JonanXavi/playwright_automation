@@ -13,9 +13,7 @@ test.describe('Products | Product listing and detail pages', { tag: '@ui' }, () 
 
     test('Displays all available products correctly on the Product Listing Page (PLP)', async ({ productListPage }) => {
         await allure.severity('critical');
-        await allure.description(
-            'Verifies that all available products are correctly displayed on the Product Listing Page, including name, price, and image.'
-        );
+        await allure.description('Verifies the names, descriptions, and prices of all products on the Product Listing Page.');
 
         const productsNames = products.map((product) => product.name);
         const productsDetails = products.map((product) => product.description);
@@ -36,9 +34,7 @@ test.describe('Products | Product listing and detail pages', { tag: '@ui' }, () 
 
     test('Displays correct product information on the Product Detail Page (PDP)', async ({ productListPage, productDetailPage }) => {
         await allure.severity('critical');
-        await allure.description(
-            'Validates that the Product Detail Page shows accurate product information such as name, description, price, and image.'
-        );
+        await allure.description('Verifies the product name, description, and price on each Product Detail Page.');
 
         const productsData = products;
         const productsNumber = productsData.length;
