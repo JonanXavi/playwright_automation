@@ -1,6 +1,6 @@
 {
     "name": "playwright_automation",
-    "version": "2.1.6",
+    "version": "2.5.0",
     "description": "Web automation project with playwright",
     "main": "index.ts",
     "scripts": {
@@ -28,12 +28,12 @@
     "license": "ISC",
     "devDependencies": {
         "@eslint/js": "^10.0.1",
-        "@faker-js/faker": "^9.5.0",
+        "@faker-js/faker": "^10.6.0",
         "@playwright/test": "1.65.2",
         "@types/node": "^22.12.0",
         "@typescript-eslint/eslint-plugin": "^8.59.1",
         "@typescript-eslint/parser": "^8.59.1",
-        "allure": "3.6.0",
+        "allure": "^3.34.1",
         "allure-js-commons": "3.7.1",
         "allure-playwright": "^3.7.1",
         "dotenv": "^16.4.7",
